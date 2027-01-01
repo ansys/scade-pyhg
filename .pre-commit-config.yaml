@@ -1,41 +1,35 @@
 ci:
-    autofix_commit_msg: 'chore: auto fixes from pre-commit hooks'
-    autoupdate_commit_msg: 'chore: pre-commit automatic update'
-    autoupdate_schedule: weekly
-
+  autofix_commit_msg: 'chore: auto fixes from pre-commit hooks'
+  autoupdate_commit_msg: 'chore: pre-commit automatic update'
+  autoupdate_schedule: weekly
 repos:
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: v0.4.3
+  rev: 58c0848c59b67ca25ad3f1b83d1e11eaf674a6d1  # frozen: v0.4.3
   hooks:
-    - id: add-license-headers
-      args:
-      - --start_year=2024
+  - id: add-license-headers
+    args:
+    - --start_year=2024
 
 - repo: https://github.com/charliermarsh/ruff-pre-commit
-  rev: v0.7.1
+  rev: 4edcbde74af0cd9b38e8483828cd9c6cb0755276  # frozen: v0.7.1
   hooks:
-    - id: ruff
-      args: [--fix]
-    - id: ruff-format
+  - id: ruff
+    args:
+    - --fix
+  - id: ruff-format
 
 - repo: https://github.com/codespell-project/codespell
-  rev: v2.3.0
+  rev: 193cd7d27cd571f79358af09a8fb8997e54f8fff  # frozen: v2.3.0
   hooks:
   - id: codespell
     additional_dependencies:
-      - tomli
-    exclude: >
-        (?x)^(
-            .*\.etp|
-            .*\.vsw|
-            .*\.scade|
-            .*\.xscade|
-            .*\.sct
-        )$
+    - tomli
+    exclude: "(?x)^(\n    .*\\.etp|\n    .*\\.vsw|\n    .*\\.scade|\n    .*\\.xscade|\n\
+      \    .*\\.sct\n)$\n"
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v5.0.0
+  rev: cef0300fd0fc4d2a87a85fa2093c6b283ea36f4b  # frozen: v5.0.0
   hooks:
   - id: check-merge-conflict
   - id: debug-statements
